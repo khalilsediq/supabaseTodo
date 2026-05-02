@@ -6,13 +6,18 @@ const App = () => {
   const [description, setDescription] = useState("")
   const [todo, setTodo] = useState([])
 
+   useEffect(()=>{
+    fetchTodos()
+  }, [])
+
+
   //add Todo
   const addTodo = async (e) =>{
     e.preventDefault()
     console.log("Title: ", title, "Descritpion: ", description);
 
     const {data, error} = await supabase
-    .from("Todos")
+    .from("Todo")
       .insert([{Title: title, Desc: description}])
       .select()
 
@@ -27,7 +32,7 @@ const App = () => {
   //Read Todo
   const fetchTodos = async () => {
     const {data, error} = await supabase
-    .from("Todos")
+    .from("Todo")
     .select("*")
     .order("created_at", {ascending: false})
 
@@ -42,15 +47,12 @@ const App = () => {
       
     }
   }
-  useEffect(()=>{
-    fetchTodos()
-  }, [])
-
+ 
 
   //Delete Operation
   const deleteTodo = async (id)=>{
     const {error} = await supabase
-    .from("Todos")
+    .from("Todo")
     .delete()
     .eq("id", id)
 
